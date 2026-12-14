@@ -1,6 +1,6 @@
 const path = require('path');
-const src = __dirname + "/src";
-const dist = __dirname + "/dist";
+const src = path.join(__dirname, 'src');
+const dist = path.join(__dirname, 'dist');
 const webpack = require('webpack');
 //require('jquery-ui/ui/core.js');
 //require('jquery-ui/ui/widgets/resizable.js');
@@ -9,7 +9,7 @@ module.exports = {
   mode: 'development',
   devtool: 'inline-source-map',
   devServer: {
-    contentBase: dist
+    static: dist
   },
   context: src,
   entry: {
@@ -19,32 +19,31 @@ module.exports = {
     filename: 'bundle.js',
     sourceMapFilename: '[name].map',
     path: dist,
-    publicPath:""
+    publicPath: ""
   },
   module: {
     rules: [{
       test: /\.css$/,
-      loaders: ["style-loader","css-loader"]
+      use: ["style-loader", "css-loader"]
     }, {
-        test: /\.(jpe?g|png|gif)$/i,
-        loader:"file-loader",
-        options:{
-          name:'[name].[ext]',
-          outputPath:'/assets/images/'
-        }
+      test: /\.(jpe?g|png|gif)$/i,
+      type: 'asset/resource',
+      generator: {
+        filename: 'assets/images/[name][ext]'
+      }
     }, {
       test: /\.html$/,
       use: ['html-loader']
     }, {
       test: /\.ttf$/,
-      use: ['file-loader']
+      type: 'asset/resource'
     }]
   },
   plugins: [
     new webpack.ProvidePlugin({
       $: 'jquery',
       jQuery: 'jquery',
-      "window.jQuery": "jquery'",
+      "window.jQuery": "jquery",
       "window.$": "jquery"
     })
   ]
