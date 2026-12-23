@@ -46,6 +46,11 @@
       "css-loader": "$css-loader",
       "style-loader": "$style-loader",
       "file-loader": "^6.2.0"
+    },
+    "parse5": "^8.1.1",
+    "renderkid": {
+      "css-select": "^7.0.0",
+      "htmlparser2": "^12.0.0"
     }
   }
 }
